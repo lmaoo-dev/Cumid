@@ -14,8 +14,10 @@ Open `index.html` in a modern browser. The page uses plain HTML, CSS, and JavaSc
 - Add and remove sample covers from the demo bag.
 - Use the responsive mobile navigation and the CUMID store links.
 
+The header and footer use CUMID's official bird logo SVGs saved from [cumid.store](https://cumid.store/brand/logo-horizontal.svg) and [the alternate logo](https://cumid.store/brand/logo-dark.svg).
+
 ## Catalog note
 
-The reference site could not be read by the available web viewer during this build. The visible browser tab identified it as “Shop Square Pocket Diaries | CUMID”; this prototype uses the pocket diary category as context. Cover names, artwork, descriptions, and bag contents are sample concepts, not verified CUMID catalog listings. Replace them with approved product photos and details before presenting the page as a live catalog. Store links point to [cumid.store](https://cumid.store/).
+The prototype is inspired by CUMID's square pocket diaries. Cover names, artwork, descriptions, and bag contents are sample concepts, not verified CUMID catalog listings. Replace them with approved product photos and details before presenting the page as a live catalog. Store links point to [cumid.store](https://cumid.store/).
 
 The page includes keyboard-accessible buttons, visible focus styles, responsive layouts, and reduced-motion support.

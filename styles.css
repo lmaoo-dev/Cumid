@@ -69,10 +69,20 @@ button{
   backdrop-filter:blur(14px)
 }
 .wordmark{
+  display:flex;
+  align-items:center;
+  gap:7px;
   font:800 27px var(--display);
   letter-spacing:-.09em
 }
-.wordmark span{
+.brand-bird{
+  display:block;
+  width:31px;
+  height:28px;
+  object-fit:contain;
+  flex:0 0 auto
+}
+.wordmark-dot{
   color:#e48d9b
 }
 .main-nav{
@@ -1194,6 +1204,10 @@ h1,h2,h3,p{
 }
 .site-footer .wordmark{
   font-size:22px
+}
+.site-footer .brand-bird{
+  width:27px;
+  height:25px
 }
 .site-footer>span{
   color:#8a887f;
