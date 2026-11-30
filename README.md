@@ -11,7 +11,7 @@ Open `index.html` in a modern browser. This prototype uses plain HTML, CSS, and 
 - Match a diary to a mood: quiet days, sunshine, or a busy mind.
 - Preview any of the 13 official cover designs on a square 3D diary mockup with a visible spine and page block; flip it to see the concept back.
 - Save favourites and collect designs in a shortlist.
-- Open the official product page for preorder details.
+- Open the official product page for preorder details, visit the CUMID shop, or follow the brand on Instagram.
 - Use the responsive mobile navigation and keyboard-accessible controls.
 
 ## Catalog details
@@ -38,4 +38,4 @@ The store describes the cover images as design previews, not photographs of fini
 | Too Many Tabs | Originals | [Open](https://cumid.store/products/too-many-tabs) |
 | Hero in Progress | Originals | [Open](https://cumid.store/products/hero-in-progress) |
 
-The shortlist is a front-end demo and does not process orders. Use a product link to view current options and place a preorder on CUMID.
+The shortlist is a front-end demo and does not process orders. Use a product link to view current options and place a preorder on CUMID. The Instagram link points to [@cumid.store](https://www.instagram.com/cumid.store/?hl=en).
