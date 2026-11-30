@@ -1956,6 +1956,75 @@ h1,h2,h3,p{
   font-size:10px
 }
 
+.category-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:22px 0 30px
+}
+.category-filter{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 13px;
+  border:1px solid rgba(76,67,56,.16);
+  border-radius:999px;
+  background:rgba(255,255,255,.62);
+  color:#5f594f;
+  font:600 10px/1 "DM Sans",sans-serif;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .2s
+}
+.category-filter:hover{transform:translateY(-1px);border-color:#817469}
+.category-filter.is-selected{border-color:#34332d;background:#34332d;color:#fff}
+.category-filter span{
+  display:grid;
+  min-width:19px;
+  height:19px;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(127,102,89,.12);
+  font-size:9px
+}
+.category-filter.is-selected span{background:rgba(255,255,255,.16)}
+.catalog-group + .catalog-group{margin-top:48px}
+.catalog-group[hidden]{display:none}
+.catalog-group-heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line)
+}
+.catalog-group-heading h3{
+  margin:0;
+  color:#3e3b34;
+  font:500 26px/1.1 Georgia,serif
+}
+.catalog-group-heading span{
+  color:#8a867c;
+  font-size:10px
+}
+.bag-items li{
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:8px
+}
+.bag-item-name{min-width:0;font-weight:600}
+.bag-items a{
+  padding:8px 10px;
+  border-radius:3px;
+  background:#34332d;
+  color:#fff;
+  font-weight:600;
+  text-decoration:none
+}
+.bag-items a:hover{background:#61594c;color:#fff}
+.bag-items button{margin:0;white-space:nowrap}
+
 @media(max-width:900px){
   .product-grid{
     grid-template-columns:repeat(2,minmax(0,1fr))
@@ -1967,6 +2036,15 @@ h1,h2,h3,p{
 }
 
 @media(max-width:640px){
+  .category-filters{gap:6px;margin:16px 0 24px}
+  .category-filter{gap:6px;padding:8px 10px;font-size:9px}
+  .catalog-group + .catalog-group{margin-top:36px}
+  .catalog-group-heading{margin-bottom:12px}
+  .catalog-group-heading h3{font-size:23px}
+  .bag-items li{grid-template-columns:34px minmax(0,1fr) auto;gap:7px;padding:9px}
+  .bag-item-name{font-size:10px}
+  .bag-items a{grid-column:2;justify-self:start;padding:7px 9px}
+  .bag-items button{grid-column:3;grid-row:2;font-size:9px}
   .announcement{
     font-size:8px
   }

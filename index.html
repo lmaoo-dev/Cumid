@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="cumid-logo-horizontal.svg" />
-    <link rel="stylesheet" href="styles.css?v=20261201-instagram" />
+    <link rel="stylesheet" href="styles.css?v=20261201-categories-checkout" />
   </head>
   <body>
     <div class="announcement"><span class="announcement-sparkle" aria-hidden="true">✳</span> Preorders are open · Diaries ₹149 each · ₹50 shipping per order <span class="announcement-sparkle" aria-hidden="true">✳</span></div>
@@ -99,7 +99,8 @@
       <section class="collection-section wrap" id="covers">
         <div class="section-heading collection-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> FIND YOUR LITTLE THING</div><h2>Thirteen covers.<br class="mobile-only" /> <em>Endless stories.</em></h2></div><p>Choose the design that feels like the start of something.</p></div>
         <div class="catalog-details"><span>All 13 designs are available to preorder</span><span>₹149 each <s>₹200</s></span><span>₹50 shipping per order</span></div>
-        <div class="product-grid" data-product-grid aria-live="polite"></div>
+        <div class="category-filters" role="group" aria-label="Filter diaries by category" data-category-filters></div>
+        <div class="catalog-groups" data-catalog-groups aria-live="polite"></div>
         <p class="collection-note"><span aria-hidden="true">✳</span> Artwork is shown as a design preview, not a photograph of finished stock. Preorders are delivered within 14 days of payment confirmation.</p>
       </section>
 
@@ -108,7 +109,7 @@
 
     <footer class="site-footer"><a class="wordmark" href="#top" aria-label="CUMID home"><img class="brand-bird" src="cumid-logo-dark.svg" alt="" aria-hidden="true" width="30" height="27" /><span class="wordmark-label">cumid<span class="wordmark-dot">.</span></span></a><span>Somewhere to keep your little moments.</span><a class="site-store-link" href="https://cumid.store/" target="_blank" rel="noopener noreferrer">cumid.store ↗</a><a class="instagram-footer-link" href="https://www.instagram.com/cumid.store/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Visit CUMID on Instagram, opens in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="instagram-dot"/></svg><span>Instagram</span><span aria-hidden="true">↗</span></a><small>Interactive concept experience</small></footer>
 
-    <dialog class="bag-dialog" aria-labelledby="bag-title"><form method="dialog"><button class="dialog-close" aria-label="Close bag">×</button></form><span class="dialog-kicker">YOUR LITTLE STACK</span><h2 id="bag-title">Your shortlist <span data-dialog-count>(0)</span></h2><p class="bag-empty" data-bag-empty>Your shortlist is waiting for a little something.</p><ul class="bag-items" data-bag-items></ul><div class="bag-dialog-bottom"><a class="button button-dark" href="https://cumid.store/shop" target="_blank" rel="noopener noreferrer">Explore the CUMID store <span aria-hidden="true">↗</span></a><small>Your shortlist is a demo. Visit CUMID to place a preorder.</small></div></dialog>
+    <dialog class="bag-dialog" aria-labelledby="bag-title"><form method="dialog"><button class="dialog-close" aria-label="Close shortlist">×</button></form><span class="dialog-kicker">YOUR LITTLE STACK</span><h2 id="bag-title">Your shortlist <span data-dialog-count>(0)</span></h2><p class="bag-empty" data-bag-empty>Your shortlist is waiting for a little something.</p><ul class="bag-items" data-bag-items></ul><div class="bag-dialog-bottom"><a class="button button-dark" href="https://cumid.store/shop" target="_blank" rel="noopener noreferrer">Explore the CUMID store <span aria-hidden="true">↗</span></a><small>Use Checkout beside a diary to open CUMID’s preorder form. It handles one design per order, with ₹50 shipping per order.</small></div></dialog>
     <div class="toast" role="status" aria-live="polite" data-toast></div>
     <script src="app.js?v=20261201-catalog" defer></script>
   </body>
