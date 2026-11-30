@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="cumid-logo-horizontal.svg" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261201-3d-diary" />
   </head>
   <body>
     <div class="announcement"><span class="announcement-sparkle" aria-hidden="true">✳</span> Preorders are open · Diaries ₹149 each · ₹50 shipping per order <span class="announcement-sparkle" aria-hidden="true">✳</span></div>
@@ -84,10 +84,14 @@
 
       <section class="preview-section" id="cover-preview">
         <div class="wrap preview-grid">
-          <div class="preview-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> TAKE A CLOSER LOOK</div><h2>See the cover.<br /><em>Feel the feeling.</em></h2><p>Pick any of the 13 designs, flip it around, and find the one you want to keep close.</p><div class="cover-picker" role="group" aria-label="Choose a diary cover" data-cover-picker></div><div class="preview-controls"><button class="button button-dark" type="button" data-flip>Turn it around <span aria-hidden="true">⤾</span></button><button class="favorite-button" type="button" data-favorite aria-pressed="false"><span aria-hidden="true">♡</span> Save this cover</button></div><p class="sample-note">Cover artwork shown as a design preview. Preorder price ₹149 · MRP ₹200.</p></div>
-          <div class="preview-stage" aria-label="Interactive diary cover preview"><div class="stage-halo" aria-hidden="true"></div><div class="stage-spark stage-spark-a" aria-hidden="true">✳</div><div class="stage-spark stage-spark-b" aria-hidden="true">✦</div><button class="rotate-hint" type="button" data-flip aria-label="Flip the diary to see the back"><span aria-hidden="true">↻</span> FLIP TO SEE THE BACK</button><div class="book-scene" data-book-scene><div class="book-3d" data-book>
-              <div class="book-face book-front diary-cover" data-main-cover><img class="cover-image" src="lavender-bloom.webp" alt="Lavender Bloom diary cover design" /></div>
-              <div class="book-face book-back"><div class="back-mark">cumid<span>.</span></div><div class="back-lines"><i></i><i></i><i></i><i></i><i></i></div><span class="back-note">little by little<br />is still moving.</span></div>
+          <div class="preview-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> TAKE A CLOSER LOOK</div><h2>See the cover.<br /><em>Feel the feeling.</em></h2><p>Pick any of the 13 designs, flip it around, and find the one you want to keep close.</p><div class="cover-picker" role="group" aria-label="Choose a diary cover" data-cover-picker></div><div class="preview-controls"><button class="button button-dark" type="button" data-flip aria-controls="diary-object" aria-pressed="false">Turn it around <span aria-hidden="true">⤾</span></button><button class="favorite-button" type="button" data-favorite aria-pressed="false"><span aria-hidden="true">♡</span> Save this cover</button></div><p class="sample-note">Front cover uses CUMID’s design preview. The spine, pages, and back are a 3D concept.</p></div>
+          <div class="preview-stage" aria-label="Interactive 3D pocket diary preview"><div class="stage-halo" aria-hidden="true"></div><div class="stage-spark stage-spark-a" aria-hidden="true">✳</div><div class="stage-spark stage-spark-b" aria-hidden="true">✦</div><button class="rotate-hint" type="button" data-flip aria-label="Flip the diary to see the back" aria-controls="diary-object" aria-pressed="false"><span aria-hidden="true">↻</span> FLIP TO SEE THE BACK</button><div class="book-scene" data-book-scene><div class="book-3d" id="diary-object" data-book>
+              <div class="book-edge book-edge-spine" aria-hidden="true"><span>cumid.</span></div>
+              <div class="book-edge book-edge-pages" aria-hidden="true"></div>
+              <div class="book-edge book-edge-top" aria-hidden="true"></div>
+              <div class="book-edge book-edge-bottom" aria-hidden="true"></div>
+              <div class="book-face book-back"><div class="back-mark">cumid<span>.</span></div><span class="back-kicker">BACK COVER PREVIEW</span><div class="back-lines"><i></i><i></i><i></i><i></i><i></i></div><span class="back-note">little by little<br />is still moving.</span></div>
+              <div class="book-face book-front diary-cover" data-main-cover><img class="cover-image" src="lavender-bloom.webp" alt="Lavender Bloom diary cover design preview" /></div>
             </div></div><div class="stage-shadow" aria-hidden="true"></div><span class="stage-caption">A cover for your kind of day <b>♡</b></span></div>
         </div>
       </section>

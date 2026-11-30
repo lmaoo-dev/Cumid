@@ -9,7 +9,7 @@ Open `index.html` in a modern browser. This prototype uses plain HTML, CSS, and 
 ## Included interactions
 
 - Match a diary to a mood: quiet days, sunshine, or a busy mind.
-- Preview any of the 13 diary cover designs and flip the preview to its back.
+- Preview any of the 13 official cover designs on a square 3D diary mockup with a visible spine and page block; flip it to see the concept back.
 - Save favourites and collect designs in a shortlist.
 - Open the official product page for preorder details.
 - Use the responsive mobile navigation and keyboard-accessible controls.
@@ -18,7 +18,7 @@ Open `index.html` in a modern browser. This prototype uses plain HTML, CSS, and 
 
 The page reflects the CUMID shop listings observed on 1 December 2026. All 13 listed designs are shown as preorder products at ₹149 each (listed MRP ₹200), with ₹50 shipping per order. The shop states delivery within 14 days of payment confirmation. Prices and availability may change; the official product links are the source of truth.
 
-The store describes the cover images as design previews, not photographs of finished stock. The image and logo assets in this prototype were sourced from the [official CUMID store](https://cumid.store/). Product links go directly to their CUMID pages.
+The store describes the cover images as design previews, not photographs of finished stock. The 3D mockup applies that official front-cover artwork to a square diary form; its spine, page edges, and back are visual concepts because matching finished-stock photos were not listed. The image and logo assets in this prototype were sourced from the [official CUMID store](https://cumid.store/). Product links go directly to their CUMID pages.
 
 ## Product catalog
 
