@@ -1,19 +1,64 @@
-const products = {
-  bloom: { name: "Little Moments", cover: "bloom", note: "A soft, sage-green place to gather the thoughts that need a little room.", mood: "FOR SLOWER DAYS", back: "little by little<br />is still moving." },
-  sunshine: { name: "Sunny Side", cover: "sunshine", note: "A sunny little spot for the good bits, the bright ideas, and everything worth keeping.", mood: "FOR THE GOOD STUFF", back: "keep the good<br />close by." },
-  spark: { name: "Wild Notes", cover: "spark", note: "A warm, lively cover for ideas, lists, and thoughts that show up all at once.", mood: "FOR BIG, BRIGHT THOUGHTS", back: "let it out.<br />see where it goes." },
-};
+const products = [
+  { id: "lavender-bloom", name: "Lavender Bloom", category: "Floral", description: "For your late-night notes.", image: "lavender-bloom.webp", slug: "lavender-bloom" },
+  { id: "kal-se-productive", name: "Kal Se Productive", category: "Hinglish", description: "Tomorrow looks productive.", image: "kal-se-productive.webp", slug: "kal-se-productive" },
+  { id: "low-battery", name: "Low Battery", category: "Cute", description: "Big plans. Very little charge.", image: "low-battery.webp", slug: "low-battery" },
+  { id: "complicated-thoughts", name: "Complicated Thoughts", category: "Cute", description: "A place for the overthinking.", image: "complicated-thoughts.webp", slug: "complicated-thoughts" },
+  { id: "grounded-temporarily", name: "Grounded, Temporarily", category: "Cars & Jets", description: "For the next takeoff.", image: "grounded-temporarily.webp", slug: "grounded-temporarily" },
+  { id: "plans-in-overdrive", name: "Plans in Overdrive", category: "Cars & Jets", description: "Ideas in the fast lane.", image: "plans-in-overdrive.webp", slug: "plans-in-overdrive" },
+  { id: "soft-looks-strong-opinions", name: "Soft Looks, Strong Opinions", category: "Cute", description: "Sweet cover. Clear opinions.", image: "soft-looks-strong-opinions.webp", slug: "soft-looks-strong-opinions" },
+  { id: "afterburner", name: "Afterburner", category: "Cars & Jets", description: "A notebook for flight plans.", image: "afterburner.webp", slug: "afterburner" },
+  { id: "desi-by-default", name: "Desi by Default", category: "Originals", description: "Everyday India, on your cover.", image: "desi-by-default.webp", slug: "desi-by-default" },
+  { id: "built-for-grit", name: "Built for Grit", category: "Originals", description: "For plans that take persistence.", image: "built-for-grit.webp", slug: "built-for-grit" },
+  { id: "boo-whatever", name: "Boo. Whatever.", category: "Cute", description: "A little spooky. Mostly unbothered.", image: "boo-whatever.webp", slug: "boo-whatever" },
+  { id: "too-many-tabs", name: "Too Many Tabs", category: "Originals", description: "Write one thought down. Then the next.", image: "too-many-tabs.webp", slug: "too-many-tabs" },
+  { id: "hero-in-progress", name: "Hero in Progress", category: "Originals", description: "Still figuring out the superpowers.", image: "hero-in-progress.webp", slug: "hero-in-progress" },
+];
+
+const productById = Object.fromEntries(products.map((product) => [product.id, product]));
 const moods = {
-  quiet: { id: "bloom", name: "Little Moments", label: "FOR SLOWER DAYS", description: "A soft, sage-green place to gather the thoughts that need a little room." },
-  sunny: { id: "sunshine", name: "Sunny Side", label: "FOR THE GOOD STUFF", description: "A sunny little spot for the good bits, the bright ideas, and everything worth keeping." },
-  curious: { id: "spark", name: "Wild Notes", label: "FOR BIG, BRIGHT THOUGHTS", description: "A warm, lively cover for ideas, lists, and thoughts that show up all at once." },
+  quiet: { id: "lavender-bloom", label: "FOR SLOWER DAYS" },
+  sunny: { id: "desi-by-default", label: "FOR EVERYDAY SUNSHINE" },
+  curious: { id: "too-many-tabs", label: "FOR ALL THOSE IDEAS" },
 };
 const bag = [];
 const favourites = new Set();
+let selectedId = moods.quiet.id;
 let toastTimer;
 const toast = document.querySelector("[data-toast]");
 const book = document.querySelector("[data-book]");
 const bagDialog = document.querySelector(".bag-dialog");
+
+function renderCatalog() {
+  const grid = document.querySelector("[data-product-grid]");
+  grid.innerHTML = products.map((product, index) => `
+    <article class="product-card" data-product-card="${product.id}">
+      <div class="product-image">
+        <a class="product-artwork-link" href="https://cumid.store/products/${product.slug}" target="_blank" rel="noopener noreferrer" aria-label="View ${product.name} on the CUMID store">
+          <img class="product-artwork" src="${product.image}" alt="${product.name} cover design preview" loading="lazy" />
+        </a>
+        <button class="product-heart" type="button" data-card-favorite="${product.id}" aria-label="Save ${product.name} to favourites" aria-pressed="false">♡</button>
+        <span class="product-sticker">${product.category}</span>
+      </div>
+      <div class="product-meta"><div><span class="product-number">${String(index + 1).padStart(2, "0")} / ${products.length}</span><h3>${product.name}</h3></div><button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${product.name} to your shortlist">+</button></div>
+      <p>${product.description}</p>
+      <div class="product-purchase"><span class="product-price">₹149 <s>₹200</s></span><a class="product-link" href="https://cumid.store/products/${product.slug}" target="_blank" rel="noopener noreferrer">Preorder <span aria-hidden="true">↗</span></a></div>
+    </article>`).join("");
+
+  document.querySelector("[data-cover-picker]").innerHTML = products.map((product) => `
+    <button class="cover-swatch" type="button" data-cover-choice="${product.id}" aria-label="Preview ${product.name}" aria-pressed="false" title="${product.name}">
+      <img src="${product.image}" alt="" loading="lazy" />
+    </button>`).join("");
+
+  document.querySelectorAll("[data-cover-choice]").forEach((button) => button.addEventListener("click", () => setCover(button.dataset.coverChoice)));
+  document.querySelectorAll("[data-card-favorite]").forEach((button) => button.addEventListener("click", () => toggleFavourite(button.dataset.cardFavorite)));
+  document.querySelectorAll("[data-add]").forEach((button) => button.addEventListener("click", () => {
+    const id = button.dataset.add;
+    bag.push(id);
+    updateBag();
+    showToast(`${productById[id].name} added to your shortlist`);
+    button.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 280, easing: "ease-out" });
+  }));
+}
 
 function showToast(message) {
   toast.textContent = message;
@@ -23,34 +68,29 @@ function showToast(message) {
 }
 
 function setCover(id) {
-  const item = products[id];
-  document.querySelectorAll("[data-main-cover], [data-match-cover]").forEach((cover) => {
-    cover.classList.remove("bloom", "sunshine", "spark");
-    cover.classList.add(item.cover);
-    const title = cover.querySelector(".cover-title");
-    const flower = cover.querySelector(".cover-flower");
-    const caption = cover.querySelector(".cover-caption");
-    const spark = cover.querySelector(".cover-spark");
-    if (title) title.innerHTML = item.name === "Little Moments" ? "little<br />moments" : item.name === "Sunny Side" ? "sunny<br />side" : "wild<br />notes";
-    if (flower) flower.textContent = id === "bloom" ? "✿" : id === "sunshine" ? "☼" : "✳";
-    if (caption) caption.textContent = "a pocket diary";
-    if (spark) spark.textContent = id === "spark" ? "✦" : "✳";
+  const item = productById[id];
+  if (!item) return;
+  selectedId = id;
+  document.querySelectorAll("[data-main-cover] img, [data-match-cover] img").forEach((image) => {
+    image.src = item.image;
+    image.alt = `${item.name} diary cover design preview`;
   });
-  const backNote = document.querySelector(".back-note");
-  if (backNote) backNote.innerHTML = item.back;
   document.querySelectorAll("[data-cover-choice]").forEach((button) => {
     const active = button.dataset.coverChoice === id;
     button.classList.toggle("is-selected", active);
     button.setAttribute("aria-pressed", String(active));
   });
   document.querySelectorAll("[data-card-favorite]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(favourites.has(button.dataset.cardFavorite)));
-    button.textContent = favourites.has(button.dataset.cardFavorite) ? "♥" : "♡";
+    const isFavourite = favourites.has(button.dataset.cardFavorite);
+    button.setAttribute("aria-pressed", String(isFavourite));
+    button.textContent = isFavourite ? "♥" : "♡";
   });
+  const isFavourite = favourites.has(id);
   const favoriteButton = document.querySelector("[data-favorite]");
-  const isFavorite = favourites.has(id);
-  favoriteButton.setAttribute("aria-pressed", String(isFavorite));
-  favoriteButton.innerHTML = `<span aria-hidden="true">${isFavorite ? "♥" : "♡"}</span> ${isFavorite ? "Saved to favourites" : "Save this cover"}`;
+  favoriteButton.setAttribute("aria-pressed", String(isFavourite));
+  favoriteButton.innerHTML = `<span aria-hidden="true">${isFavourite ? "♥" : "♡"}</span> ${isFavourite ? "Saved to favourites" : "Save this cover"}`;
+  document.querySelector("[data-match-name]").textContent = item.name;
+  document.querySelector("[data-match-description]").textContent = item.description;
 }
 
 function setMood(moodId) {
@@ -61,39 +101,55 @@ function setMood(moodId) {
     button.setAttribute("aria-pressed", String(active));
   });
   document.querySelector("[data-match-for]").textContent = match.label;
-  document.querySelector("[data-match-name]").textContent = match.name;
-  document.querySelector("[data-match-description]").textContent = match.description;
   setCover(match.id);
+}
+
+function toggleFavourite(id) {
+  const item = productById[id];
+  if (favourites.has(id)) {
+    favourites.delete(id);
+    showToast(`${item.name} removed from your favourites`);
+  } else {
+    favourites.add(id);
+    showToast(`${item.name} saved to your favourites`);
+  }
+  setCover(selectedId);
 }
 
 function updateBag() {
   const count = bag.length;
   document.querySelectorAll("[data-bag-count]").forEach((node) => node.textContent = count);
-  document.querySelector(".bag-button").setAttribute("aria-label", `Open your bag, ${count} ${count === 1 ? "item" : "items"}`);
+  document.querySelector(".bag-button").setAttribute("aria-label", `Open your shortlist, ${count} ${count === 1 ? "item" : "items"}`);
   document.querySelector("[data-dialog-count]").textContent = `(${count})`;
   document.querySelector("[data-bag-empty]").hidden = count > 0;
   const list = document.querySelector("[data-bag-items]");
   list.replaceChildren(...bag.map((id, index) => {
-    const item = products[id];
+    const item = productById[id];
     const row = document.createElement("li");
-    const dot = document.createElement("span");
-    dot.className = `bag-item-dot ${item.cover}`;
-    dot.setAttribute("aria-hidden", "true");
+    const image = document.createElement("img");
+    image.className = "bag-item-image";
+    image.src = item.image;
+    image.alt = "";
     const name = document.createElement("span");
     name.textContent = item.name;
+    const link = document.createElement("a");
+    link.href = `https://cumid.store/products/${item.slug}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View";
+    link.setAttribute("aria-label", `View ${item.name} on CUMID`);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "Remove";
-    remove.setAttribute("aria-label", `Remove ${item.name} from bag`);
-    remove.addEventListener("click", () => { bag.splice(index, 1); updateBag(); showToast(`${item.name} removed from your sample bag`); });
-    row.append(dot, name, remove);
+    remove.setAttribute("aria-label", `Remove ${item.name} from shortlist`);
+    remove.addEventListener("click", () => { bag.splice(index, 1); updateBag(); showToast(`${item.name} removed from your shortlist`); });
+    row.append(image, name, link, remove);
     return row;
   }));
 }
 
+renderCatalog();
 document.querySelectorAll("[data-mood]").forEach((button) => button.addEventListener("click", () => setMood(button.dataset.mood)));
-document.querySelectorAll("[data-cover-choice]").forEach((button) => button.addEventListener("click", () => setCover(button.dataset.coverChoice)));
-
 document.querySelectorAll("[data-flip]").forEach((button) => button.addEventListener("click", () => {
   const flipped = book.classList.toggle("is-flipped");
   document.querySelectorAll("[data-flip]").forEach((control) => {
@@ -102,32 +158,11 @@ document.querySelectorAll("[data-flip]").forEach((button) => button.addEventList
     control.setAttribute("aria-pressed", String(flipped));
   });
 }));
-
 document.querySelector("[data-preview-match]").addEventListener("click", () => document.querySelector("#cover-preview").scrollIntoView({ behavior: "smooth" }));
-document.querySelector("[data-favorite]").addEventListener("click", () => {
-  const id = document.querySelector("[data-main-cover]").classList.contains("sunshine") ? "sunshine" : document.querySelector("[data-main-cover]").classList.contains("spark") ? "spark" : "bloom";
-  if (favourites.has(id)) { favourites.delete(id); showToast(`${products[id].name} removed from your favourites`); }
-  else { favourites.add(id); showToast(`${products[id].name} saved to your favourites`); }
-  setCover(id);
-});
-
-document.querySelectorAll("[data-card-favorite]").forEach((button) => button.addEventListener("click", () => {
-  const id = button.dataset.cardFavorite;
-  if (favourites.has(id)) { favourites.delete(id); showToast(`${products[id].name} removed from your favourites`); }
-  else { favourites.add(id); showToast(`${products[id].name} saved to your favourites`); }
-  setCover(id);
-}));
-
-document.querySelectorAll("[data-add]").forEach((button) => button.addEventListener("click", () => {
-  bag.push(button.dataset.add);
-  updateBag();
-  showToast(`${products[button.dataset.add].name} added to your sample bag`);
-  button.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 280, easing: "ease-out" });
-}));
-
-document.querySelector("[data-open-bag]").addEventListener("click", () => bagDialog.showModal());
-document.querySelector("[data-open-bag]").addEventListener("click", updateBag);
+document.querySelector("[data-favorite]").addEventListener("click", () => toggleFavourite(selectedId));
+document.querySelector("[data-open-bag]").addEventListener("click", () => { updateBag(); bagDialog.showModal(); });
 bagDialog.addEventListener("click", (event) => { if (event.target === bagDialog) bagDialog.close(); });
+
 const menuToggle = document.querySelector(".menu-toggle");
 menuToggle.addEventListener("click", () => {
   const nav = document.querySelector(".main-nav");

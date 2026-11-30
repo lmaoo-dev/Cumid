@@ -1,23 +1,41 @@
-# CUMID Pocket Diary Finder
+# CUMID Diary Finder
 
-A mobile-friendly, single-page internship prototype for a CUMID-inspired square pocket diary shop. It focuses on an interactive micro-experience: a mood finder paired with a flip-to-inspect diary cover, plus small favourite and demo-bag interactions.
+A responsive, single-page CUMID diary experience featuring the current 13-design catalog, a mood matcher, an interactive cover picker with a 3D flip, favourites, and a shortlist.
 
-## Open it
+## Run locally
 
-Open `index.html` in a modern browser. The page uses plain HTML, CSS, and JavaScript and has no build step.
+Open `index.html` in a modern browser. This prototype uses plain HTML, CSS, and JavaScript and has no build step.
 
-## What is interactive
+## Included interactions
 
-- Choose a mood to get a matching sample cover.
-- Choose between three cover concepts and flip the 3D preview to see its back.
-- Save a cover to favourites.
-- Add and remove sample covers from the demo bag.
-- Use the responsive mobile navigation and the CUMID store links.
+- Match a diary to a mood: quiet days, sunshine, or a busy mind.
+- Preview any of the 13 diary cover designs and flip the preview to its back.
+- Save favourites and collect designs in a shortlist.
+- Open the official product page for preorder details.
+- Use the responsive mobile navigation and keyboard-accessible controls.
 
-The header and footer use CUMID's official bird logo SVGs saved from [cumid.store](https://cumid.store/brand/logo-horizontal.svg) and [the alternate logo](https://cumid.store/brand/logo-dark.svg).
+## Catalog details
 
-## Catalog note
+The page reflects the CUMID shop listings observed on 1 December 2026. All 13 listed designs are shown as preorder products at ₹149 each (listed MRP ₹200), with ₹50 shipping per order. The shop states delivery within 14 days of payment confirmation. Prices and availability may change; the official product links are the source of truth.
 
-The prototype is inspired by CUMID's square pocket diaries. Cover names, artwork, descriptions, and bag contents are sample concepts, not verified CUMID catalog listings. Replace them with approved product photos and details before presenting the page as a live catalog. Store links point to [cumid.store](https://cumid.store/).
+The store describes the cover images as design previews, not photographs of finished stock. The image and logo assets in this prototype were sourced from the [official CUMID store](https://cumid.store/). Product links go directly to their CUMID pages.
 
-The page includes keyboard-accessible buttons, visible focus styles, responsive layouts, and reduced-motion support.
+## Product catalog
+
+| Design | Category | Store page |
+| --- | --- | --- |
+| Lavender Bloom | Floral | [Open](https://cumid.store/products/lavender-bloom) |
+| Kal Se Productive | Hinglish | [Open](https://cumid.store/products/kal-se-productive) |
+| Low Battery | Cute | [Open](https://cumid.store/products/low-battery) |
+| Complicated Thoughts | Cute | [Open](https://cumid.store/products/complicated-thoughts) |
+| Grounded, Temporarily | Cars & Jets | [Open](https://cumid.store/products/grounded-temporarily) |
+| Plans in Overdrive | Cars & Jets | [Open](https://cumid.store/products/plans-in-overdrive) |
+| Soft Looks, Strong Opinions | Cute | [Open](https://cumid.store/products/soft-looks-strong-opinions) |
+| Afterburner | Cars & Jets | [Open](https://cumid.store/products/afterburner) |
+| Desi by Default | Originals | [Open](https://cumid.store/products/desi-by-default) |
+| Built for Grit | Originals | [Open](https://cumid.store/products/built-for-grit) |
+| Boo. Whatever. | Cute | [Open](https://cumid.store/products/boo-whatever) |
+| Too Many Tabs | Originals | [Open](https://cumid.store/products/too-many-tabs) |
+| Hero in Progress | Originals | [Open](https://cumid.store/products/hero-in-progress) |
+
+The shortlist is a front-end demo and does not process orders. Use a product link to view current options and place a preorder on CUMID.

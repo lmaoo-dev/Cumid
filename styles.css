@@ -1801,3 +1801,241 @@ h1,h2,h3,p{
   outline-offset:4px
 }
 
+.catalog-details{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:-8px 0 22px;
+  color:#646556;
+  font-size:10px
+}
+.catalog-details span{
+  padding:8px 11px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:#fffdf8
+}
+.catalog-details s,.product-price s{
+  margin-left:4px;
+  color:#959187;
+  font-size:.82em
+}
+.cover-image{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+.match-cover{
+  overflow:hidden;
+  border:1px solid rgba(39,31,36,.12);
+  box-shadow:11px 8px 0 rgba(79,89,61,.22),13px 15px 14px rgba(68,79,55,.17)
+}
+.product-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:30px 20px
+}
+.product-image{
+  height:auto;
+  aspect-ratio:1;
+  background:#eee9e4
+}
+.product-image:before{
+  display:none
+}
+.product-artwork-link{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:hidden
+}
+.product-artwork{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s cubic-bezier(.2,.75,.2,1)
+}
+.product-card:hover .product-artwork{
+  transform:scale(1.035)
+}
+.product-sticker{
+  right:12px;
+  bottom:12px;
+  padding:7px 9px;
+  font-size:8px;
+  letter-spacing:.06em
+}
+.product-meta{
+  gap:8px;
+  align-items:flex-start
+}
+.product-meta>div{
+  min-width:0
+}
+.product-meta h3{
+  font-size:20px;
+  line-height:1.15
+}
+.product-card>p{
+  min-height:2.7em;
+  margin-top:9px;
+  line-height:1.5
+}
+.product-purchase{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+  padding-top:11px;
+  border-top:1px solid var(--line)
+}
+.product-price{
+  font-size:14px;
+  font-weight:700
+}
+.product-link{
+  color:#544e45;
+  font-size:10px;
+  font-weight:700;
+  text-decoration:none
+}
+.product-link:hover{
+  color:#a55f6a
+}
+.cover-picker{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
+  max-width:305px;
+  max-height:190px;
+  overflow-y:auto;
+  padding:2px
+}
+.cover-swatch{
+  display:block;
+  aspect-ratio:1;
+  overflow:hidden;
+  padding:0;
+  border:2px solid transparent;
+  border-radius:4px
+}
+.cover-swatch:hover,.cover-swatch.is-selected{
+  border-color:#7f6659;
+  background:transparent
+}
+.cover-swatch img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+.book-scene{
+  width:280px;
+  height:280px
+}
+.book-front{
+  overflow:hidden;
+  border:1px solid rgba(39,31,36,.14)
+}
+.book-back{
+  border-radius:7px
+}
+.book-back:before{
+  border-radius:2px
+}
+.bag-item-image{
+  width:34px;
+  height:34px;
+  border-radius:3px;
+  object-fit:cover
+}
+.bag-items a{
+  color:#61594c;
+  font-size:10px
+}
+
+@media(max-width:900px){
+  .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .book-scene{
+    width:245px;
+    height:245px
+  }
+}
+
+@media(max-width:640px){
+  .announcement{
+    font-size:8px
+  }
+  .catalog-details{
+    gap:6px;
+    margin-top:0;
+    font-size:8px
+  }
+  .catalog-details span{
+    padding:7px 9px
+  }
+  .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:23px 11px
+  }
+  .product-meta{
+    padding:11px 1px 0
+  }
+  .product-number{
+    font-size:7px
+  }
+  .product-meta h3{
+    font-size:15px
+    }
+  .add-button{
+    flex:0 0 30px;
+    width:30px;
+    height:30px
+  }
+  .product-card>p{
+    min-height:3.2em;
+    margin-top:6px;
+    font-size:9px
+  }
+  .product-purchase{
+    gap:4px;
+    margin-top:8px;
+    padding-top:8px
+  }
+  .product-price{
+    font-size:12px
+  }
+  .product-link{
+    font-size:9px
+  }
+  .product-sticker{
+    right:7px;
+    bottom:7px;
+    padding:5px 6px;
+    font-size:7px
+  }
+  .cover-picker{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    max-width:none;
+    max-height:142px;
+    gap:5px
+  }
+  .cover-swatch{
+    display:block;
+    aspect-ratio:1;
+    padding:0
+  }
+  .cover-swatch img{
+    width:100%;
+    height:100%
+  }
+  .book-scene{
+    width:244px;
+    height:244px
+  }
+}
+
